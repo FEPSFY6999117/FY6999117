@@ -1,172 +1,256 @@
 <!DOCTYPE html>
 <html>
   <head>
+      <h1>
+      Does Gran Turismo 7 capture the physics behind a car’s “soul”?
+    </h1>
   </head>
-  <body>
-    <img src="WebBanner2026.png" alt="Banner Cannot Be Displayed" style="width:65vw; margin:5vh auto 0; display:block;">
-<h1>Does Gran Turismo 7 capture the physics behind a car’s “soul”?</h1>
-<h2>Contents</h2>
+ 
+<body style="margin:0;">
+  <img src="WebBanner2026.png" alt="Banner Cannot Be Displayed" style="width:65vw; margin:5vh auto 0; display:block;">
+</body>
+
+<body>
+
+    <h2>
+      Abstract
+    </h2>
+    <p>
+      This article investigates how accurately Gran Turismo 7 reproduces the way electric and petrol cars accelerate. I compared a Porsche Taycan Turbo S and a Porsche 911 GT3 RS in the game and in real life. I counted video frames between speed readings and used them to estimate acceleration and jerk, which is how quickly acceleration changes. Both cars took longer to reach 100 km/h in the game. The simulated 911 showed a drop and then a build-up in acceleration, while both real cars generally accelerated less strongly as speed increased. The game reproduced some differences between the cars, but the limited resolution of the speed readings made it difficult to compare jerk reliably.
+    </p>
+    <h2>
+      Contents
+    </h2>
     
-<p>
-  <a href="#introduction">Introduction</a><br>
-  <a href="#physics">The physics behind the driving experience</a><br>
-  <a href="#electric-vehicles">Electric vehicles</a><br>
-  <a href="#petrol-vehicles">Petrol vehicles</a><br>
-  <a href="#methodology">Experimental methodology</a><br>
-  <a href="#results">Results and discussion</a><br>
-  <a href="#limitations">Limitations</a><br>
-  <a href="#conclusion">Conclusion</a>
-</p>
-    
-<h2 id="introduction">Introduction</h2>
   <p>
-There is a difference in how electric and petrol cars deliver their performance that goes beyond which one wins a drag race. An electric vehicle (EV) can give you an immediate shove into your seat, whereas a petrol car can deliver something that feels more like a build-up: the engine climbs through its revs, changes gear, then starts climbing again.This changing delivery is what I am interested in when people talk about a car having “soul”. Although this is a subjective description, there is measurable physics underneath it. But how accurately is this difference simulated in Gran Turismo 7?
- </p>
+    <a href="#introduction">Introduction</a><br>
+    <a href="#physics">The physics behind the driving experience</a><br>
+    <a href="#electric-vehicles">Electric vehicles</a><br>
+    <a href="#petrol-vehicles">Petrol vehicles</a><br>
+    <a href="#methodology">Experimental methodology</a><br>
+    <a href="#results">Results and discussion</a><br>
+    <a href="#limitations">Limitations</a><br>
+    <a href="#conclusion">Conclusion</a>
+  </p>
 
-<h2 id="physics">The physics behind the driving experience</h2>
-<p>
-  Getting to 100 km/h quickly is one thing. How the car gets there is another. To understand this difference, we first need to consider acceleration: how quickly velocity changes.
-</p>
-<p>
-  <strong>a = Δv / Δt</strong>
-</p>
-<p>
-  Average acceleration is calculated by dividing the change in velocity by the time taken, using metres per second and seconds (Moebs, Ling and Sanny, 2016).We can then consider how acceleration itself changes with time. This is called jerk.
-</p>
-<p><strong>j = da/dt = d²v/dt²</strong></p>
-<p>
-  Acceleration describes the strength of the push, jerk describes how quickly that push changes. Strong acceleration and abruptly delivered acceleration are not the same thing.
-</p>
-<h2 id="electric-vehicles">Electric vehicles</h2>
+    <h2 id="introduction">
+      Introduction
+    </h2>
     
-<p>
-  In EVs, torque delivery is substantially different from that of internal combustion engines. Torque is the turning effect that the motor or engine produces. Electric motors can produce high torque from standstill, giving them the potential for that immediate shove without waiting for engine revs to build. A typical maximum-torque curve remains approximately constant at lower rotational speeds before falling at higher speeds (Madichetty, Mishra and Basu, 2021).As the motor spins faster, the voltage it generates internally, known as back electromotive force (back EMF), increases for a given magnetic flux. Maintaining torque becomes more difficult within the available supply voltage. Field weakening extends the operating range but cannot preserve maximum torque indefinitely (Miguel-Espinar et al., 2023).
-</p>
-<p>
-  There is also an important difference between torque and power:
-</p>
-<p><strong>P = τω</strong></p>
+    <p>
+      There is a difference in how electric and petrol cars deliver their performance that goes beyond which one wins a drag race. An electric vehicle (EV) can give you an immediate shove into your seat, whereas a petrol car can deliver something that feels more like a build-up: the engine climbs through its revs, changes gear, then starts climbing again.This changing delivery is what I am interested in when people talk about a car having “soul”. Although this is a subjective description, there is measurable physics underneath it. But how accurately is this difference simulated in Gran Turismo 7?
+    </p>
+
+    <h2 id="physics">The physics behind the driving experience</h2>
+    <p>
+      Getting to 100 km/h quickly is one thing. How the car gets there is another. To understand this difference, we first need to consider acceleration: how quickly velocity changes.
+    </p>
+    <p>
+      <strong>a = Δv / Δt</strong>
+    </p>
+    <p>
+      Average acceleration is calculated by dividing the change in velocity by the time taken, using metres per second and seconds (Moebs, Ling and Sanny, 2016).We can then consider how acceleration itself changes with time. This is called jerk.
+    </p>
+    <p>
+      <strong>
+        j = da/dt = d²v/dt²
+      </strong>
+    </p>
+    <p>
+      Acceleration describes the strength of the push, jerk describes how quickly that push changes. Strong acceleration and abruptly delivered acceleration are not the same thing.
+    </p>
+    <h2 id="electric-vehicles">
+      Electric vehicles
+    </h2>
     
-<p>
-  Power is torque multiplied by rotational speed. A motor can therefore produce high torque at standstill while producing no mechanical power at that instant (Moebs, Ling and Sanny, 2016).
-</p>
-<h2 id="petrol-vehicles">Petrol vehicles</h2>
+    <p>
+      In EVs, torque delivery is substantially different from that of internal combustion engines. Torque is the turning effect that the motor or engine produces. Electric motors can produce high torque from standstill, giving them the potential for that immediate shove without waiting for engine revs to build. A typical maximum-torque curve remains approximately constant at lower rotational speeds before falling at higher speeds (Madichetty, Mishra and Basu, 2021).As the motor spins faster, the voltage it generates internally, known as back electromotive force (back EMF), increases for a given magnetic flux. Maintaining torque becomes more difficult within the available supply voltage. Field weakening extends the operating range but cannot preserve maximum torque indefinitely (Miguel-Espinar et al., 2023).
+    </p>
+    <p>
+      There is also an important difference between torque and power:
+    </p>
+    <p>
+      <strong>
+        P = τω
+      </strong>
+    </p>
     
-<p>
-  In petrol engines, the bottleneck is different. The engine has to get air into its cylinders, burn fuel and turn the resulting pressure into useful work.There is only so much time for the cylinders to fill during each cycle. Intake passages and valve timing affect how effectively this happens, shaping the engine’s torque curve and where it performs best (EPI Inc., 2019; Hong, Parvate-Patil and Gordon, 2004). As the revs rise, the engine moves through different parts of its torque and power curves. Changing gear causes the revs to drop, placing the engine in another part of its operating range. That repeated build-up and change is the experience I am describing as “soul”. However, rising power does not automatically mean greater acceleration. The actual acceleration depends on the driving force, resistance and vehicle mass:
-</p>
+    <p>
+      Power is torque multiplied by rotational speed. A motor can therefore produce high torque at standstill while producing no mechanical power at that instant (Moebs, Ling and Sanny, 2016).
+    </p>
+    <h2 id="petrol-vehicles">
+      Petrol vehicles
+    </h2>
     
-<p><strong>a = (Fdrive − Fresistance) / m</strong></p>
+    <p>
+      In petrol engines, the bottleneck is different. The engine has to get air into its cylinders, burn fuel and turn the resulting pressure into useful work.There is only so much time for the cylinders to fill during each cycle. Intake passages and valve timing affect how effectively this happens, shaping the engine’s torque curve and where it performs best (EPI Inc., 2019; Hong, Parvate-Patil and Gordon, 2004). As the revs rise, the engine moves through different parts of its torque and power curves. Changing gear causes the revs to drop, placing the engine in another part of its operating range. That repeated build-up and change is the experience I am describing as “soul”. However, rising power does not automatically mean greater acceleration. The actual acceleration depends on the driving force, resistance and vehicle mass:
+    </p>
     
-<p>
-  Nor is the distinction absolute. The electric Porsche Taycan has a two-speed rear transmission, so gear changes are not exclusive to petrol cars (Porsche AG, 2019).
-</p>
+    <p>
+      <strong>
+        a = (Fdrive − Fresistance) / m
+      </strong>
+    </p>
     
-<h2 id="methodology">Experimental methodology</h2>
+    <p>
+      Nor is the distinction absolute. The electric Porsche Taycan has a two-speed rear transmission, so gear changes are not exclusive to petrol cars (Porsche AG, 2019).
+    </p>
     
-<p>
-  Videos of a Porsche Taycan Turbo S and a Porsche 911 GT3 RS accelerating in Gran Turismo 7 and in real life were obtained from YouTube.The cars accelerated in a straight line from standstill to at least 180 km/h. Frames were counted between speed readings at approximately 10 km/h intervals. Frame numbers were converted into elapsed time using the recording frame rate, providing greater temporal resolution than the YouTube time counter.The collected data was used to plot speed against time, average acceleration against time, acceleration against speed and estimated jerk against time.
-</p>
-<h2 id="results">Results and discussion</h2>
-<h3>Speed against time</h3>
+    <h2 id="methodology">
+      Experimental methodology
+    </h2>
+    
+    <p>
+      Videos of a Porsche Taycan Turbo S and a Porsche 911 GT3 RS accelerating in Gran Turismo 7 and in real life were obtained from YouTube.The cars accelerated in a straight line from standstill to at least 180 km/h. Frames were counted between speed readings at approximately 10 km/h intervals. Frame numbers were converted into elapsed time using the recording frame rate, providing greater temporal resolution than the YouTube time counter.The collected data was used to plot speed against time, average acceleration against time, acceleration against speed and estimated jerk against time.
+    </p>
+    <h2 id="results">
+      Results and discussion
+    </h2>
+    <h3>
+      Speed against time
+    </h3>
   
-<table style="width:100%; table-layout:fixed;">
-  <caption>Figure 1: Speed against time for both vehicles.</caption>
-  <tr>
-    <th scope="col">Porsche Taycan Turbo S</th>
-    <th scope="col">Porsche 911 GT3 RS</th>
-  </tr>
-  <tr>
-    <td><img src="Taycan_Turbo_S_speed_time.png" alt="Speed against time for the Porsche Taycan Turbo S" style="width:100%;"></td>
-    <td><img src="911_GT3_RS_speed_time.png" alt="Speed against time for the Porsche 911 GT3 RS" style="width:100%;"></td>
-  </tr>
-</table>
+    <table style="width:100%; table-layout:fixed;">
+      <caption>
+        Figure 1: Speed against time for both vehicles.
+      </caption>
+    <tr>
+        <th scope="col">
+          Porsche Taycan Turbo S
+        </th>
+        <th scope="col">
+          Porsche 911 GT3 RS
+        </th>
+      </tr>
+      <tr>
+        <td>
+          <img src="Taycan_Turbo_S_speed_time.png" alt="Speed against time for the Porsche Taycan Turbo S" style="width:100%;">
+        </td>
+        <td>
+          <img src="911_GT3_RS_speed_time.png" alt="Speed against time for the Porsche 911 GT3 RS" style="width:100%;">
+        </td>
+      </tr>
+    </table>
 
-<p>
-  The Taycan reached 100 km/h in approximately 2.70 seconds in real life and 3.43 seconds in GT7. The 911 took approximately 3.13 and 3.87 seconds respectively.
-</p>
+    <p>
+      The Taycan reached 100 km/h in approximately 2.70 seconds in real life and 3.43 seconds in GT7. The 911 took approximately 3.13 and 3.87 seconds respectively.
+    </p>
   
-<h3>Acceleration characteristics</h3>
+    <h3>Acceleration characteristics</h3>
   
-<table style="width:100%; table-layout:fixed;">
-  <caption>Figure 2: Acceleration against time for both vehicles.</caption>
-  <tr>
-    <th scope="col">Porsche Taycan Turbo S</th>
-    <th scope="col">Porsche 911 GT3 RS</th>
-  </tr>
-  <tr>
-    <td><img src="Taycan_Turbo_S_acceleration_time.png" alt="Acceleration against time for the Porsche Taycan Turbo S" style="width:100%;"></td>
-    <td><img src="911_GT3_RS_acceleration_time.png" alt="Acceleration against time for the Porsche 911 GT3 RS" style="width:100%;"></td>
-  </tr>
-</table>
+    <table style="width:100%; table-layout:fixed;">
+      <caption>Figure 2: Acceleration against time for both vehicles.</caption>
+      <tr>
+        <th scope="col">
+          Porsche Taycan Turbo S
+        </th>
+        <th scope="col">
+          Porsche 911 GT3 RS
+        </th>
+      </tr>
+      <tr>
+        <td>
+          <img src="Taycan_Turbo_S_acceleration_time.png" alt="Acceleration against time for the Porsche Taycan Turbo S" style="width:100%;">
+        </td>
+        <td>
+          <img src="911_GT3_RS_acceleration_time.png" alt="Acceleration against time for the Porsche 911 GT3 RS" style="width:100%;">
+        </td>
+      </tr>
+    </table>
 
-<p>
-  The GT7 petrol car showed a sharp decline in acceleration from approximately 9.26 to 3.62 m/s², followed by a build-up to 10.19 m/s². This is consistent with the changing delivery of acceleration proposed earlier.The real-life data, however, showed an overall decline in acceleration rather than the build-up I was expecting.
-</p>
+    <p>
+      The GT7 petrol car showed a sharp decline in acceleration from approximately 9.26 to 3.62 m/s², followed by a build-up to 10.19 m/s². This is consistent with the changing delivery of acceleration proposed earlier.The real-life data, however, showed an overall decline in acceleration rather than the build-up I was expecting.
+    </p>
     
-<p>
-  In the videogame, the electric car appeared to increase its acceleration partway through the run before beginning to decline. The decline was expected, although I was expecting it to occur earlier. The real-life Taycan showed stronger acceleration immediately after launch, followed by an overall decrease.
-</p>
+    <p>
+      In the videogame, the electric car appeared to increase its acceleration partway through the run before beginning to decline. The decline was expected, although I was expecting it to occur earlier. The real-life Taycan showed stronger acceleration immediately after launch, followed by an overall decrease.
+    </p>
     
-<table style="width:100%; table-layout:fixed;">
-  <caption>Figure 3: Acceleration against speed for both vehicles.</caption>
-  <tr>
-    <th scope="col">Porsche Taycan Turbo S</th>
-    <th scope="col">Porsche 911 GT3 RS</th>
-  </tr>
-  <tr>
-    <td><img src="Taycan_Turbo_S_acceleration_speed.png" alt="Acceleration against speed for the Porsche Taycan Turbo S" style="width:100%;"></td>
-    <td><img src="911_GT3_RS_acceleration_speed.png" alt="Acceleration against speed for the Porsche 911 GT3 RS" style="width:100%;"></td>
-  </tr>
-</table>
+    <table style="width:100%; table-layout:fixed;">
+      <caption>
+        Figure 3: Acceleration against speed for both vehicles.
+      </caption>
+      <tr>
+        <th scope="col">
+          Porsche Taycan Turbo S
+        </th>
+        <th scope="col">
+          Porsche 911 GT3 RS
+        </th>
+      </tr>
+      <tr>
+        <td>
+          <img src="Taycan_Turbo_S_acceleration_speed.png" alt="Acceleration against speed for the Porsche Taycan Turbo S" style="width:100%;">
+        </td>
+        <td>
+          <img src="911_GT3_RS_acceleration_speed.png" alt="Acceleration against speed for the Porsche 911 GT3 RS" style="width:100%;">
+        </td>
+      </tr>
+    </table>
 
-<p>
-  Overall, both real-world cars experienced decreasing acceleration as speed increased. The petrol engine did not produce the sustained increase in acceleration that I had associated with the car’s “soul”.
-</p>
-<h3>Jerk</h3>
+    <p>
+      Overall, both real-world cars experienced decreasing acceleration as speed increased. The petrol engine did not produce the sustained increase in acceleration that I had associated with the car’s “soul”.
+    </p>
+    <h3>Jerk</h3>
 
-<table style="width:100%; table-layout:fixed;">
-  <caption>Figure 4: Estimated jerk against time for both vehicles.</caption>
-  <tr>
-    <th scope="col">Porsche Taycan Turbo S</th>
-    <th scope="col">Porsche 911 GT3 RS</th>
-  </tr>
-  <tr>
-    <td><img src="Taycan_Turbo_S_jerk_time.png" alt="Jerk against time for the Porsche Taycan Turbo S" style="width:100%;"></td>
-    <td><img src="911_GT3_RS_jerk_time.png" alt="Jerk against time for the Porsche 911 GT3 RS" style="width:100%;"></td>
-  </tr>
-</table>
+    <table style="width:100%; table-layout:fixed;">
+      <caption>
+        Figure 4: Estimated jerk against time for both vehicles.
+      </caption>
+      <tr>
+        <th scope="col">
+          Porsche Taycan Turbo S
+        </th>
+        <th scope="col">
+          Porsche 911 GT3 RS
+        </th>
+      </tr>
+      <tr>
+        <td>
+          <img src="Taycan_Turbo_S_jerk_time.png" alt="Jerk against time for the Porsche Taycan Turbo S" style="width:100%;">
+        </td>
+        <td>
+          <img src="911_GT3_RS_jerk_time.png" alt="Jerk against time for the Porsche 911 GT3 RS" style="width:100%;">
+        </td>
+      </tr>
+    </table>
 
 
-<h2 id="limitations">Limitations</h2>
+    <h2 id="limitations">
+      Limitations
+    </h2>
 
-<p>
-  Given the speedometer update frequency and the limited resolution of the collected data, the results may not accurately represent instantaneous acceleration and jerk. Differentiating the speed data twice further amplifies measurement errors.
-</p>
+    <p>
+      Given the speedometer update frequency and the limited resolution of the collected data, the results may not accurately represent instantaneous acceleration and jerk. Differentiating the speed data twice further amplifies measurement errors.
+    </p>
 
-<h2 id="conclusion">Conclusion</h2>
+    <h2 id="conclusion">Conclusion</h2>
 
-<p>
-  The results partially contradicted my initial expectations. Both real-world cars experienced an overall decrease in acceleration as speed increased, rather than the build-up of acceleration I had associated with the petrol car’s “soul”.Physics can explain differences in torque delivery, acceleration and how that acceleration changes. It cannot decide which experience someone should enjoy. Looking beyond sprint times helps explain why being fast and feeling exciting are different questions.
-</p>
 
-<h2 id="references">References</h2>
 
-<p id="abnormal-gaming">Abnormal Gaming (2026) <i>Porsche 911 GT3 RS FLAT-6 SCREAM Comparison! ACE vs FH5 vs GT7 vs FM8 vs Motorfest vs Grid Legends!</i> YouTube, 6 March. Available at: <a href="https://www.youtube.com/watch?v=PzetlBrOYaE">https://www.youtube.com/watch?v=PzetlBrOYaE</a> (Accessed: 9 December 2026).</p>
-<p id="automann-tv">Automann-TV (2019) <i>Porsche 991.2 GT3 RS - 0-285 km/h acceleration🏁</i>. YouTube, 1 September. Available at: <a href="https://www.youtube.com/watch?v=kXmFNoCyrE4">https://www.youtube.com/watch?v=kXmFNoCyrE4</a> (Accessed: 9 December 2026).</p>
-<p id="autotopnl">AutoTopNL (2024) <i>2024 PORSCHE TAYCAN TURBO S 952HP | 0-260 ACCELERATION TOP SPEED &amp; POV</i>. YouTube, 5 May. Available at: <a href="https://www.youtube.com/watch?v=fIb2s9kVGn0">https://www.youtube.com/watch?v=fIb2s9kVGn0</a> (Accessed: 9 December 2026).</p>
-<p id="epi-inc">EPI Inc. (2019) <i>Volumetric efficiency and engine airflow</i>. Available at: <a href="https://www.epi-eng.com/piston_engine_technology/volumetric_efficiency.htm">https://www.epi-eng.com/piston_engine_technology/volumetric_efficiency.htm</a> (Accessed: 9 December 2026).</p>
-<p id="hong">Hong, H., Parvate-Patil, G.B. and Gordon, B. (2004) ‘Review and analysis of variable valve timing strategies—eight ways to approach’, <i>Proceedings of the Institution of Mechanical Engineers, Part D: Journal of Automobile Engineering</i>, 218(10), pp. 1179–1200. doi: <a href="https://doi.org/10.1177/095440700421801013">10.1177/095440700421801013</a>.</p>
-<p id="madichetty">Madichetty, S., Mishra, S. and Basu, M. (2021) ‘New trends in electric motors and selection for electric vehicle propulsion systems’, <i>IET Electrical Systems in Transportation</i>, 11(3), pp. 186–199. doi: <a href="https://doi.org/10.1049/els2.12018">10.1049/els2.12018</a>.</p>
-<p id="miguel-espinar">Miguel-Espinar, C., Heredero-Peris, D., Villafafila-Robles, R. and Montesinos-Miracle, D. (2023) ‘Review of flux-weakening algorithms to extend the speed range in electric vehicle applications with permanent magnet synchronous machines’, <i>IEEE Access</i>, 11, pp. 22961–22981. doi: <a href="https://doi.org/10.1109/ACCESS.2023.3252360">10.1109/ACCESS.2023.3252360</a>.</p>
-<p id="moebs">Moebs, W., Ling, S.J. and Sanny, J. (2016) <i>University physics volume 1</i>. Houston, TX: OpenStax. Available at: <a href="https://openstax.org/books/university-physics-volume-1/pages/1-introduction">https://openstax.org/books/university-physics-volume-1/pages/1-introduction</a> (Accessed: 9 December 2026).</p>
-<p id="porsche">Porsche AG (2019) <i>World premiere of the Porsche Taycan: Sports car, sustainably redesigned</i>. Porsche Newsroom, 4 September. Available at: <a href="https://newsroom.porsche.com/en/2019/products/porsche-taycan-world-premiere-live-all-electric-sports-car-18445.html">https://newsroom.porsche.com/en/2019/products/porsche-taycan-world-premiere-live-all-electric-sports-car-18445.html</a> (Accessed: 9 December 2026).</p>
-<p id="throneful">Throneful (2022) <i>Gran Turismo 7 - Porsche Taycan Turbo S 2019 - Gameplay (PS5 UHD) [4K60FPS]</i>. YouTube, 5 March. Available at: <a href="https://www.youtube.com/watch?v=ZhltDeBb3bY">https://www.youtube.com/watch?v=ZhltDeBb3bY</a> (Accessed: 9 December 2026).</p>
+
   
-  </body>
-  <body style="margin:0;">
-     <img src="WebBanner2026.png" alt="Banner Cannot Be Displayed" style="width:65vw; margin:5vh auto 0; display:block;">
+    <p>
+      The results partially contradicted my initial expectations. Both real-world cars experienced an overall decrease in acceleration as speed increased, rather than the build-up of acceleration I had associated with the petrol car’s “soul”.Physics can explain differences in torque delivery, acceleration and how that acceleration changes. It cannot decide which experience someone should enjoy. Looking beyond sprint times helps explain why being fast and feeling exciting are different questions.
+    </p>
 
+    <h2 id="references">
+      References
+    </h2>
+
+    <p id="abnormal-gaming">Abnormal Gaming (2026) <i>Porsche 911 GT3 RS FLAT-6 SCREAM Comparison! ACE vs FH5 vs GT7 vs FM8 vs Motorfest vs Grid Legends!</i> YouTube, 6 March. Available at: <a href="https://www.youtube.com/watch?v=PzetlBrOYaE">https://www.youtube.com/watch?v=PzetlBrOYaE</a> (Accessed: 9 December 2026).</p>
+    <p id="automann-tv">Automann-TV (2019) <i>Porsche 991.2 GT3 RS - 0-285 km/h acceleration🏁</i>. YouTube, 1 September. Available at: <a href="https://www.youtube.com/watch?v=kXmFNoCyrE4">https://www.youtube.com/watch?v=kXmFNoCyrE4</a> (Accessed: 9 December 2026).</p>
+    <p id="autotopnl">AutoTopNL (2024) <i>2024 PORSCHE TAYCAN TURBO S 952HP | 0-260 ACCELERATION TOP SPEED &amp; POV</i>. YouTube, 5 May. Available at: <a href="https://www.youtube.com/watch?v=fIb2s9kVGn0">https://www.youtube.com/watch?v=fIb2s9kVGn0</a> (Accessed: 9 December 2026).</p>
+    <p id="epi-inc">EPI Inc. (2019) <i>Volumetric efficiency and engine airflow</i>. Available at: <a href="https://www.epi-eng.com/piston_engine_technology/volumetric_efficiency.htm">https://www.epi-eng.com/piston_engine_technology/volumetric_efficiency.htm</a> (Accessed: 9 December 2026).</p>
+    <p id="hong">Hong, H., Parvate-Patil, G.B. and Gordon, B. (2004) ‘Review and analysis of variable valve timing strategies—eight ways to approach’, <i>Proceedings of the Institution of Mechanical Engineers, Part D: Journal of Automobile Engineering</i>, 218(10), pp. 1179–1200. doi: <a href="https://doi.org/10.1177/095440700421801013">10.1177/095440700421801013</a>.</p>
+    <p id="madichetty">Madichetty, S., Mishra, S. and Basu, M. (2021) ‘New trends in electric motors and selection for electric vehicle propulsion systems’, <i>IET Electrical Systems in Transportation</i>, 11(3), pp. 186–199. doi: <a href="https://doi.org/10.1049/els2.12018">10.1049/els2.12018</a>.</p>
+    <p id="miguel-espinar">Miguel-Espinar, C., Heredero-Peris, D., Villafafila-Robles, R. and Montesinos-Miracle, D. (2023) ‘Review of flux-weakening algorithms to extend the speed range in electric vehicle applications with permanent magnet synchronous machines’, <i>IEEE Access</i>, 11, pp. 22961–22981. doi: <a href="https://doi.org/10.1109/ACCESS.2023.3252360">10.1109/ACCESS.2023.3252360</a>.</p>
+    <p id="moebs">Moebs, W., Ling, S.J. and Sanny, J. (2016) <i>University physics volume 1</i>. Houston, TX: OpenStax. Available at: <a href="https://openstax.org/books/university-physics-volume-1/pages/1-introduction">https://openstax.org/books/university-physics-volume-1/pages/1-introduction</a> (Accessed: 9 December 2026).</p>
+    <p id="porsche">Porsche AG (2019) <i>World premiere of the Porsche Taycan: Sports car, sustainably redesigned</i>. Porsche Newsroom, 4 September. Available at: <a href="https://newsroom.porsche.com/en/2019/products/porsche-taycan-world-premiere-live-all-electric-sports-car-18445.html">https://newsroom.porsche.com/en/2019/products/porsche-taycan-world-premiere-live-all-electric-sports-car-18445.html</a> (Accessed: 9 December 2026).</p>
+    <p id="throneful">Throneful (2022) <i>Gran Turismo 7 - Porsche Taycan Turbo S 2019 - Gameplay (PS5 UHD) [4K60FPS]</i>. YouTube, 5 March. Available at: <a href="https://www.youtube.com/watch?v=ZhltDeBb3bY">https://www.youtube.com/watch?v=ZhltDeBb3bY</a> (Accessed: 9 December 2026).</p>
+  
+</body>
+  
   <!-- //////////////////////////////////////////////////////////////////////////////// -->
   <!-- ////////////////////////////// Adding last update ////////////////////////////// -->
   <!-- //////////////////////////////////////////////////////////////////////////////// -->
