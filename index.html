@@ -33,7 +33,7 @@
     <a href="#conclusion">Conclusion</a>
   </p>
 
-    <h2 id="introduction">
+    <div id="Introduction_InText"><h2 id="introduction">
       Introduction
     </h2>
     
@@ -41,7 +41,7 @@
       There is a difference in how electric and petrol cars deliver their performance that goes beyond which one wins a drag race. An electric vehicle (EV) can give you an immediate shove into your seat, whereas a petrol car can deliver something that feels more like a build-up: the engine climbs through its revs, changes gear, then starts climbing again.This changing delivery is what I am interested in when people talk about a car having “soul”. Although this is a subjective description, there is measurable physics underneath it. But how accurately is this difference simulated in Gran Turismo 7?
     </p>
 
-    <h2 id="physics">The physics behind the driving experience</h2>
+    </div><div id="Analysis_InText"><h2 id="physics">The physics behind the driving experience</h2>
     <p>
       Getting to 100 km/h quickly is one thing. How the car gets there is another. To understand this difference, we first need to consider acceleration: how quickly velocity changes.
     </p>
@@ -49,7 +49,7 @@
       <strong>a = Δv / Δt</strong>
     </p>
     <p>
-      Average acceleration is calculated by dividing the change in velocity by the time taken, using metres per second and seconds (Moebs, Ling and Sanny, 2016).We can then consider how acceleration itself changes with time. This is called jerk.
+      Average acceleration is calculated by dividing the change in velocity by the time taken, using metres per second and seconds (<a href="#moebs">Moebs, Ling and Sanny, 2016</a>).We can then consider how acceleration itself changes with time. This is called jerk.
     </p>
     <p>
       <strong>
@@ -64,7 +64,7 @@
     </h2>
     
     <p>
-      In EVs, torque delivery is substantially different from that of internal combustion engines. Torque is the turning effect that the motor or engine produces. Electric motors can produce high torque from standstill, giving them the potential for that immediate shove without waiting for engine revs to build. A typical maximum-torque curve remains approximately constant at lower rotational speeds before falling at higher speeds (Madichetty, Mishra and Basu, 2021).As the motor spins faster, the voltage it generates internally, known as back electromotive force (back EMF), increases for a given magnetic flux. Maintaining torque becomes more difficult within the available supply voltage. Field weakening extends the operating range but cannot preserve maximum torque indefinitely (Miguel-Espinar et al., 2023).
+      In EVs, torque delivery is substantially different from that of internal combustion engines. Torque is the turning effect that the motor or engine produces. Electric motors can produce high torque from standstill, giving them the potential for that immediate shove without waiting for engine revs to build. A typical maximum-torque curve remains approximately constant at lower rotational speeds before falling at higher speeds (<a href="#madichetty">Madichetty, Mishra and Basu, 2021</a>).As the motor spins faster, the voltage it generates internally, known as back electromotive force (back EMF), increases for a given magnetic flux. Maintaining torque becomes more difficult within the available supply voltage. Field weakening extends the operating range but cannot preserve maximum torque indefinitely (<a href="#miguel-espinar">Miguel-Espinar et al., 2023</a>).
     </p>
     <p>
       There is also an important difference between torque and power:
@@ -76,14 +76,14 @@
     </p>
     
     <p>
-      Power is torque multiplied by rotational speed. A motor can therefore produce high torque at standstill while producing no mechanical power at that instant (Moebs, Ling and Sanny, 2016).
+      Power is torque multiplied by rotational speed. A motor can therefore produce high torque at standstill while producing no mechanical power at that instant (<a href="#moebs">Moebs, Ling and Sanny, 2016</a>).
     </p>
     <h2 id="petrol-vehicles">
       Petrol vehicles
     </h2>
     
     <p>
-      In petrol engines, the bottleneck is different. The engine has to get air into its cylinders, burn fuel and turn the resulting pressure into useful work.There is only so much time for the cylinders to fill during each cycle. Intake passages and valve timing affect how effectively this happens, shaping the engine’s torque curve and where it performs best (EPI Inc., 2019; Hong, Parvate-Patil and Gordon, 2004). As the revs rise, the engine moves through different parts of its torque and power curves. Changing gear causes the revs to drop, placing the engine in another part of its operating range. That repeated build-up and change is the experience I am describing as “soul”. However, rising power does not automatically mean greater acceleration. The actual acceleration depends on the driving force, resistance and vehicle mass:
+      In petrol engines, the bottleneck is different. The engine has to get air into its cylinders, burn fuel and turn the resulting pressure into useful work.There is only so much time for the cylinders to fill during each cycle. Intake passages and valve timing affect how effectively this happens, shaping the engine’s torque curve and where it performs best (<a href="#epi-inc">EPI Inc., 2019</a>; <a href="#hong">Hong, Parvate-Patil and Gordon, 2004</a>). As the revs rise, the engine moves through different parts of its torque and power curves. Changing gear causes the revs to drop, placing the engine in another part of its operating range. That repeated build-up and change is the experience I am describing as “soul”. However, rising power does not automatically mean greater acceleration. The actual acceleration depends on the driving force, resistance and vehicle mass:
     </p>
     
     <p>
@@ -93,7 +93,7 @@
     </p>
     
     <p>
-      Nor is the distinction absolute. The electric Porsche Taycan has a two-speed rear transmission, so gear changes are not exclusive to petrol cars (Porsche AG, 2019).
+      Nor is the distinction absolute. The electric Porsche Taycan has a two-speed rear transmission, so gear changes are not exclusive to petrol cars (<a href="#porsche">Porsche AG, 2019</a>).
     </p>
     
     <h2 id="methodology">
@@ -101,7 +101,7 @@
     </h2>
     
     <p>
-      Videos of a Porsche Taycan Turbo S and a Porsche 911 GT3 RS accelerating in Gran Turismo 7 and in real life were obtained from YouTube.The cars accelerated in a straight line from standstill to at least 180 km/h. Frames were counted between speed readings at approximately 10 km/h intervals. Frame numbers were converted into elapsed time using the recording frame rate, providing greater temporal resolution than the YouTube time counter.The collected data was used to plot speed against time, average acceleration against time, acceleration against speed and estimated jerk against time.
+      Videos of a Porsche Taycan Turbo S and a Porsche 911 GT3 RS accelerating in Gran Turismo 7 and in real life were obtained from YouTube (<a href="#abnormal-gaming">Abnormal Gaming, 2026</a>; <a href="#automann-tv">Automann-TV, 2019</a>; <a href="#autotopnl">AutoTopNL, 2024</a>; <a href="#throneful">Throneful, 2022</a>).The cars accelerated in a straight line from standstill to at least 180 km/h. Frames were counted between speed readings at approximately 10 km/h intervals. Frame numbers were converted into elapsed time using the recording frame rate, providing greater temporal resolution than the YouTube time counter.The collected data was used to plot speed against time, average acceleration against time, acceleration against speed and estimated jerk against time.
     </p>
     <h2 id="results">
       Results and discussion
@@ -234,7 +234,7 @@
       The results partially contradicted my initial expectations. Both real-world cars experienced an overall decrease in acceleration as speed increased, rather than the build-up of acceleration I had associated with the petrol car’s “soul”.Physics can explain differences in torque delivery, acceleration and how that acceleration changes. It cannot decide which experience someone should enjoy. Looking beyond sprint times helps explain why being fast and feeling exciting are different questions.
     </p>
 
-    <h2 id="references">
+    </div><h2 id="references">
       References
     </h2>
 
@@ -330,7 +330,7 @@
     document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
   }
   // Run the function for specific sections and display total count when the page loads
-  window.onload = displayTotalWordCount;
+  window.addEventListener("load", displayTotalWordCount);
 </script>
   </body>
     
