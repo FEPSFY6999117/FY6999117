@@ -95,7 +95,7 @@
     <div id="Introduction_InText">
       <h2 id="introduction">Introduction</h2>
       <p>
-        There is a difference in how electric and petrol cars deliver their performance that goes beyond which one wins a drag race. An electric vehicle (EV) can give you an immediate shove into your seat, whereas a petrol car can deliver something that feels more like a build-up: the engine climbs through its revs, changes gear, then starts climbing again.
+        There is a difference in how electric and petrol cars deliver their performance that goes beyond which one will win a race. An electric vehicle (EV) can give you an immediate shove into your seat, whereas a petrol car can deliver something that feels more like a build-up: the engine climbs through its revs, changes gear, then starts climbing again.
       </p>
       <p>
         This changing delivery is what I am interested in when people talk about a car having “soul”. Although this is a subjective description, there is measurable physics underneath it. But how accurately is this difference simulated in Gran Turismo 7?
@@ -105,7 +105,7 @@
     <div id="Analysis_InText">
       <h2 id="physics">The physics behind the driving experience</h2>
       <p>
-        Getting to 100 km/h quickly is one thing. How the car gets there is another. To understand this difference, we first need to consider acceleration: how quickly velocity changes.
+        Getting to 100 km/h quickly is one thing. How the car gets there is another. To understand this difference, we first need to consider acceleration (how quickly velocity changes).
       </p>
       <p><strong>a = Δv / Δt</strong></p>
       <p>
@@ -118,17 +118,17 @@
 
       <h2 id="electric-vehicles">Electric vehicles</h2>
       <p>
-        In EVs, torque delivery is substantially different from that of internal combustion engines. Torque is the turning effect that the motor or engine produces. Electric motors can produce high torque from standstill, giving them the potential for that immediate shove without waiting for engine revs to build. A typical maximum-torque curve remains approximately constant at lower rotational speeds before falling at higher speeds (<a href="#madichetty">Madichetty, Mishra and Basu, 2021</a>). As the motor spins faster, the voltage it generates internally, known as back electromotive force (back EMF), increases for a given magnetic flux. Maintaining torque becomes more difficult within the available supply voltage. Field weakening extends the operating range but cannot preserve maximum torque indefinitely (<a href="#miguel-espinar">Miguel-Espinar et al., 2023</a>).
+        In EVs, torque delivery is very different from that of internal combustion engines. Torque is the turning effect that the motor or engine produces. Electric motors can produce high torque from standstill, giving them the potential for that immediate shove without waiting for engine revs to build.(<a href="#madichetty">Madichetty, Mishra and Basu, 2021</a>). As the motor spins faster, the voltage it generates internally, known as back electromotive force (back EMF), increases for a given magnetic flux. Maintaining torque becomes more difficult within the available supply voltage. Field weakening extends the operating range but cannot preserve maximum torque indefinitely (<a href="#miguel-espinar">Miguel-Espinar et al., 2023</a>).
       </p>
       <p>There is also an important difference between torque and power:</p>
       <p><strong>P = τω</strong></p>
       <p>
-        Power is torque multiplied by rotational speed. A motor can therefore produce high torque at standstill while producing no mechanical power at that instant (<a href="#moebs">Moebs, Ling and Sanny, 2016</a>).
+        Power is torque multiplied by rotational speed. Thats why an electric motor can produce high torque from standstill while producing no mechanical power at the same time (<a href="#moebs">Moebs, Ling and Sanny, 2016</a>).
       </p>
 
       <h2 id="petrol-vehicles">Petrol vehicles</h2>
       <p>
-        In petrol engines, the bottleneck is different. The engine has to get air into its cylinders, burn fuel and turn the resulting pressure into useful work. There is only so much time for the cylinders to fill during each cycle. Intake passages and valve timing affect how effectively this happens, shaping the engine’s torque curve and where it performs best (<a href="#epi-inc">EPI Inc., 2019</a>; <a href="#hong">Hong, Parvate-Patil and Gordon, 2004</a>). As the revs rise, the engine moves through different parts of its torque and power curves. Changing gear causes the revs to drop, placing the engine in another part of its operating range. That repeated build-up and change is the experience I am describing as “soul”. However, rising power does not automatically mean greater acceleration. The actual acceleration depends on the driving force, resistance and vehicle mass:
+        In petrol engines, the bottleneck is different. The engine has to get air into its cylinders, burn fuel and turn the resulting pressure into useful work. There is only so much time for the cylinders to fill during each cycle. Intake passages and valve timing affect how efficiently this happens, shaping the engine’s torque graph and where it performs best (<a href="#epi-inc">EPI Inc., 2019</a>; <a href="#hong">Hong, Parvate-Patil and Gordon, 2004</a>). As the revs rise, the engine moves through different parts of its torque and power curves. Changing gear causes the revs to drop, placing the engine in another part of its operating range. That repeated build-up and change is the experience I am describing as “soul”. However, rising power does not automatically mean greater acceleration. The actual acceleration depends on the driving force, resistance and vehicle mass:
       </p>
       <p><strong>a = (Fdrive − Fresistance) / m</strong></p>
       <p>
@@ -184,10 +184,10 @@
       </table>
 
       <p>
-        In Figure 2, the GT7 petrol car showed a sharp decline in acceleration from approximately 9.26 to 3.62 m/s², followed by a build-up to 10.19 m/s². This is consistent with the changing delivery of acceleration proposed earlier. The real-life data, however, showed an overall decline in acceleration rather than the build-up I was expecting.
+        In Figure 2, the GT7 petrol car showed a sharp decline in acceleration from approximately 9.26 to 3.62 m/s², followed by a build-up to 10.19 m/s². This is consistent with the changing delivery of acceleration hypothesised earlier. The real-life data, however, showed an overall decline in acceleration rather than the build-up I was expecting.
       </p>
       <p>
-        In the videogame, the electric car appeared to increase its acceleration partway through the run before beginning to decline. The decline was expected, although I was expecting it to occur earlier. The real-life Taycan showed stronger acceleration immediately after launch, followed by an overall decrease.
+        In the videogame, the electric car appeared to increase its acceleration partially through the run before starting to decline. The decline was expected, but I was expecting it to happen earlier towwards the beguining of the run. The real-life Taycan showed stronger acceleration immediately after launch, followed by an overall decrease.
       </p>
 
       <table style="width:100%;">
@@ -207,7 +207,7 @@
       </table>
 
       <p>
-        In Figure 3, both real-world cars experienced decreasing acceleration as speed increased. The petrol engine did not produce the sustained increase in acceleration that I had associated with the car’s “soul”.
+        In Figure 3, both real-world cars experienced decreasing acceleration as the speed increased. The petrol car did not produce the continuous increase in acceleration that I had thought created the feeling of the car’s “soul”.
       </p>
 
       <h3>Jerk</h3>
@@ -231,13 +231,13 @@
       <hr>
       <h2 id="limitations">Limitations</h2>
       <p>
-        Given the speedometer update frequency and the limited resolution of the collected data, the results may not accurately represent instantaneous acceleration and jerk. This limits what can be concluded from the jerk estimates in Figure 4. Differentiating the speed data twice further amplifies measurement errors.
+        Given the speedometer update frequency and the limited resolution of the data, the results may not accurately represent acceleration and jerk. This limits what can be taken away from the jerk estimates. Differentiating the speed data twice increases the measurement errors.
       </p>
 
       <hr>
       <h2 id="conclusion">Conclusion</h2>
       <p>
-        The results partially contradicted my initial expectations. Both real-world cars experienced an overall decrease in acceleration as speed increased, rather than the build-up of acceleration I had associated with the petrol car’s “soul”. Physics can explain differences in torque delivery, acceleration and how that acceleration changes. It cannot decide which experience someone should enjoy. Looking beyond sprint times helps explain why being fast and feeling exciting are different questions.
+        The results partially contradicted my initial expectations. Both real-world cars experienced an overall decrease in acceleration as speed increased, rather than the build-up of acceleration I had associated with the petrol car’s “soul”. Physics can explain differences in torque delivery, acceleration and how that acceleration changes.
       </p>
     </div>
 
@@ -269,8 +269,8 @@
 </button>
 <script>
     async function getLastUpdatedTime() {
-        const username = 'nr0025';
-        const repo = 'FY0025';
+        const username = 'FEPSFY6999117';
+        const repo = 'FY6999117';
        
         const url = `https://api.github.com/repos/${username}/${repo}/commits`;
         try {
